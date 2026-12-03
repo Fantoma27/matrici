@@ -2,6 +2,7 @@
 #define INTERSCHIMBARI_H_INCLUDED
 #include <iostream>
 #include <fstream>
+#include "matrice.h"
 
 using namespace std;
 
@@ -26,19 +27,6 @@ void interschimbareColoane(int a[100][100], int n, int c1, int c2)
     }
 }
 
-void afisareMatrice(int a[100][100], int n, int m)
-{
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < m; j++)
-        {
-            cout << a[i][j] << ' ';
-        }
-
-        cout << endl;
-    }
-}
-
 //1:Scrie o funcție care interschimbă 
 //prima linie cu ultima, a doua cu penultima, și tot așa. Linia din mijloc,dacă există, rămâne pe loc.
 
@@ -50,10 +38,10 @@ void liniiInOglinda(int a[100][100], int n, int m)
         interschimbareLinii(a, m, i, n - 1 - i);
     }
 
-    afisareMatrice(a, n, m);
+    afisare(a, n, m);
 }
 
-void sol1()
+void sol_interschimbari1()
 {
     // Cazul 1
     int a[100][100] = {
@@ -99,10 +87,10 @@ void coloanaGreaPePrimulLoc(int a[100][100], int n, int m)
     {
         interschimbareColoane(a, n, 0, colMax);
     }
-    afisareMatrice(a, n, m);
+    afisare(a, n, m);
 }
 
-void sol2()
+void sol_interschimbari2()
 {
     // Caz 1
     int a[100][100] = {

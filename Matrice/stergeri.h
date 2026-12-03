@@ -2,6 +2,7 @@
 #define STERGERI_H_INCLUDED
 #include <iostream>
 #include <fstream>
+#include "matrice.h"
 
 using namespace std;
 
@@ -33,25 +34,6 @@ void stergereColoana(int a[100][100], int n, int& m, int col)
     m--;
 }
 
-void afisareMatrice(int a[100][100], int n, int m)
-{
-    if (n == 0 || m == 0)
-    {
-        cout << "Matrice Vida" << endl;
-        return;
-    }
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < m; j++)
-        {
-            cout << a[i][j] << " ";
-        }
-        
-        cout << endl;
-    }
-}
-
-
 void stergereLinieColMinim(int a[100][100], int& n, int& m)
 {
     int mn = a[0][0], linMin = 0, colMin = 0;
@@ -70,10 +52,17 @@ void stergereLinieColMinim(int a[100][100], int& n, int& m)
 
     stergereLinie(a, n, m, linMin);
     stergereColoana(a, n, m, colMin);
-    afisareMatrice(a, n, m);
+    if (n == 0 || m == 0)
+    {
+        cout << "MATRICE VIDA" << endl;
+    }
+    else
+    {
+        afisare(a, n, m);
+    }
 }
 
-void sol1()
+void sol_stergeri1()
 {
     // Caz 1
     int a[100][100] = {
@@ -135,10 +124,17 @@ void stergereLiniiNeordonate(int a[100][100], int& n, int m)
             i--;
         }
     }
-    afisareMatrice(a, n, m);
+    if (n == 0 || m == 0)
+    {
+        cout << "MATRICE VIDA" << endl;
+    }
+    else
+    {
+        afisare(a, n, m);
+    }
 }
 
-void sol2()
+void sol_stergeri2()
 {
     // Caz 1
     int a[100][100] = {
@@ -161,4 +157,3 @@ void sol2()
 }
 
 #endif
-

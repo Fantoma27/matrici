@@ -1,5 +1,5 @@
 #include "generare.h"
 
 int main() {
-	generare7_1(6);
+	generare10(6);
 }

@@ -203,6 +203,72 @@ void generare7_1(int n)
     afisare(a, n, n);
 }
 
+//   0 1 2 3 4 5
 
+//0  0 1 2 3 4 5
+//1  1 0 1 2 3 4
+//2  2 1 0 1 2 3 pe diag principala i == j - 0
+//3  3 2 1 0 1 2 k++ > i - j
+//4  4 3 2 1 0 1
+//5  5 4 3 2 1 0
+
+// cum sa nu afiseze cu -?
+
+void generare8(int n)
+{
+    int a[100][100];
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            a[i][j] = i - j;
+        }
+    }
+
+    afisare(a, n, n);
+}
+//   0 1 2 3  4  5
+
+//1  1 2 3 4  5  6
+//0  2 3 4 5  6  7  i = 0   1 -> 6   j + 1
+//2  3 4 5 6  7  8  i = 1   2 -> 7   i + j + 1
+//3  4 5 6 7  8  9
+//4  5 6 7 8  9  10  
+//5  6 7 8 9 10 11
+
+void generare9(int n)
+{
+    int a[100][100];
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            a[i][j] = i + j + 1;
+        }
+    }
+    afisare(a, n, n);
+}
+//   0 1 2 3 4 5
+
+//0  1 2 3 4 5 6
+//1  2 3 4 5 6 1
+//2  3 4 5 6 1 2  if(a[i][j] > n)  a[i][j] revine 1
+//3  4 5 6 1 2 3  a[0][0] = 1 = i + j + 1
+//4  5 6 1 2 3 4  a[1][5] = 1 = (5 + 1) % 6 
+//5  6 1 2 3 4 5
+
+void generare10(int n)
+{
+    int a[100][100];
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            a[i][j] = (i + j) % n + 1;
+        }
+    }
+
+    afisare(a, n, n);
+}
 
 #endif

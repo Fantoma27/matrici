@@ -2,6 +2,7 @@
 #define PARCURGERE_H_INCLUDED
 #include <iostream>
 #include <fstream>
+#include <cstdlib>
 
 using namespace std;
 
@@ -18,27 +19,24 @@ int sumaLinie(int a[100][100], int n, int m, int l)
     return suma;
 }
 
-int linieMax(int a[100][100], int n, int m)
+void linieMax(int a[100][100], int n, int m)
 {
-    int l;
+    int l = 0;
     int maxx = sumaLinie(a, n, m, 0);
     for(int i = 0; i < n; i++)
     {
         int suma = sumaLinie(a, n, m, i);
-            if(suma > maxx)
-            {
-                maxx = suma;
-                l = i;
-            }
+        if(suma > maxx)
+        {
+            maxx = suma;
+            l = i;
+        }
     }
-    for(int j = 0; j < m; j++)
-    {
-        cout << a[l][j] << ' ';
-    }
+    cout << "linia " << l << ", suma " << maxx << endl;
 }
 
 
-void sol1(){
+void sol_parcurgere1(){
 
     int a[100][100]={{5 , 121, 16, 16, 121, 5},
                      {12, 233, 21, 13, 49, 31}, 
@@ -69,19 +67,6 @@ bool coloaneOrdonate(int a[100][100], int n, int col)
     return crescator || descrescator;
 }
 
-
-/*void verif()
-{
-    int a[100][100] = {
-        {1, 9, 5},
-        {4, 3, 7},
-        {3, 8, 2}
-    };
-    int n = 3;
-    int m = 3;
-    cout << coloaneOrdonate(a, n, 2);
-}*/
-
 int cateColoane(int a[100][100], int n, int m)
 {
      int ct = 0;
@@ -89,14 +74,13 @@ int cateColoane(int a[100][100], int n, int m)
      {
         if(coloaneOrdonate(a, n, j))
         {
-            //cout<<"test"<<endl;
             ct++;
         }
      }
      return ct;
  }
 
-void sol2()
+void sol_parcurgere2()
 {
     int a[100][100] = {
         {1, 2, 3},
@@ -105,7 +89,7 @@ void sol2()
     };
     int n = 3;
     int m = 3;
-   cout<< cateColoane(a, n, m);
+   cout<< cateColoane(a, n, m) << endl;
 }
 
 //Scrie o funcție care întoarce cât de departe sunt minimul și maximul: diferența dintre 
@@ -114,14 +98,14 @@ void sol2()
 
 void pozMinim(int a[100][100], int n, int m, int &min_n, int &min_m)
 {
-    int minn = 1000;
+    min_n = 0;
+    min_m = 0;
     for(int i = 0; i < n; i++)
     {
         for(int j = 0; j < m; j++)
         {
-            if(a[i][j] < minn)
+            if(a[i][j] < a[min_n][min_m])
             {
-                minn = a[i][j];
                 min_n = i;
                 min_m = j;
             }
@@ -131,43 +115,30 @@ void pozMinim(int a[100][100], int n, int m, int &min_n, int &min_m)
 
 void pozMaxim(int a[100][100], int n, int m, int &max_n, int &max_m)
 {
-    int maxx = -1;
+    max_n = 0;
+    max_m = 0;
     for(int i = 0; i < n; i++)
     {
         for(int j = 0; j < m; j++)
         {
-            if(a[i][j] > maxx)
+            if(a[i][j] > a[max_n][max_m])
             {
-                maxx = a[i][j];
                 max_n = i;
                 max_m = j;
             }
         }
     }
-    
 }
-
-/*void verifminmax()
-{
-    int a[100][100] = {
-        {1, 2, 3},
-        {4, 9, 8},
-        {5, 7, 2}
-    };
-    int n = 3;
-    int m = 3;
-    pozMaxim(a, n, m);
-}*/
 
 int calcul(int a[100][100], int n, int m)
 {
     int min_n, min_m, max_n, max_m;
     pozMaxim(a, n, m, max_n, max_m);
     pozMinim(a, n, m, min_n, min_m);
-    return (max_n - min_n) + (max_n - min_m);
+    return abs(max_n - min_n) + abs(max_m - min_m);
 }
 
-void sol3()
+void sol_parcurgere3()
 {
     int a[100][100] = {
         {1, 2, 3},
@@ -176,46 +147,48 @@ void sol3()
     };
     int n = 3;
     int m = 3;
-    cout << calcul(a, n, m);
+    cout << calcul(a, n, m) << endl;
 }
 
 //Scrie o funcție care afișează elementul care apare de 
 //cele mai multe ori în matrice. La egalitate, cel mai mic.
 
-void frecventaElementMatrice(int a[100][100], int n, int m, int f[])
+int frecventaElementMatrice(int a[100][100], int n, int m, int x)
 {
+    int ct = 0;
     for (int i = 0; i < n; i++)
     {
         for (int j = 0; j < m; j++)
         {
-            f[a[i][j]]++;
+            if (a[i][j] == x)
+            {
+                ct++;
+            }
         }
     }
-}
-
-int pozMaximVector(int f[], int dim)
-{
-    int maxx = 0;
-    int poz = 0;
-    for (int i = 0; i < dim; i++)
-    {
-        if (f[i] > maxx)
-        {
-            maxx = f[i];
-            poz = i;
-        }
-    }
-    return poz;
+    return ct;
 }
 
 void elementMaximFrecventa(int a[100][100], int n, int m)
 {
-    int f[1000] = {0};
-    frecventaElementMatrice(a, n, m, f);
-    cout << pozMaximVector(f, 1000) << endl;
+    int elemMax = a[0][0];
+    int frecvMax = frecventaElementMatrice(a, n, m, elemMax);
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < m; j++)
+        {
+            int f = frecventaElementMatrice(a, n, m, a[i][j]);
+            if (f > frecvMax || (f == frecvMax && a[i][j] < elemMax))
+            {
+                frecvMax = f;
+                elemMax = a[i][j];
+            }
+        }
+    }
+    cout << elemMax << endl;
 }
 
-void sol4()
+void sol_parcurgere4()
 {
     int a[100][100] = {
         {3, 7, 3},
@@ -273,7 +246,7 @@ void linieSiColoanaOrdonate(int a[100][100], int n, int m) {
     if (primaLinie == -1 || ultimaColoana == -1) {
         cout << "NU EXISTA" << endl;
     } else {
-        cout << primaLinie << " " << ultimaColoana << endl;
+        cout << "linia " << primaLinie << ", coloana " << ultimaColoana << endl;
     }
 }
 

@@ -2,6 +2,7 @@
 #define INSERARI_H_INCLUDED
 #include <iostream>
 #include <fstream>
+#include "matrice.h"
 
 using namespace std;
 
@@ -30,18 +31,6 @@ void inserareColoana(int a[100][100], int n, int& m, int col)
     m++;
 }
 
-void afisareMatrice(int a[100][100], int n, int m)
-{
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < m; j++)
-        {
-            cout << a[i][j] << ' ';
-        }
-        cout << endl;
-    }
-}
-
 //1: Scrie o funcție care inserează între oricare două coloane vecine o coloană cu zerouri.
 
 void zeroIntreColoane(int a[100][100], int n, int& m)
@@ -55,10 +44,10 @@ void zeroIntreColoane(int a[100][100], int n, int& m)
         }
     }
 
-    afisareMatrice(a, n, m);
+    afisare(a, n, m);
 }
 
-void sol1()
+void sol_inserari1()
 {
     // Cazul 1
     int a[100][100] = {
@@ -105,10 +94,10 @@ void dubluLinieGrea(int a[100][100], int& n, int m)
         a[linMax + 1][j] = a[linMax][j] * 2;
     }
 
-    afisareMatrice(a, n, m);
+    afisare(a, n, m);
 }
 
-void sol2()
+void sol_inserari2()
 {
     // Cazul 1
     int a[100][100] = {
