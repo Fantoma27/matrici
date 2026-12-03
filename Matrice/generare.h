@@ -2,6 +2,7 @@
 #define GENERARE_H_INCLUDED
 #include <iostream>
 #include <fstream>
+#include <cmath>
 
 using namespace std;
 
@@ -221,7 +222,7 @@ void generare8(int n)
     {
         for (int j = 0; j < n; j++)
         {
-            a[i][j] = i - j;
+            a[i][j] = abs(i-j);
         }
     }
 
@@ -267,7 +268,64 @@ void generare10(int n)
             a[i][j] = (i + j) % n + 1;
         }
     }
+    afisare(a, n, n);
+}
+//   0 1 2 3 4 5
+//                  linia 5, col 5 = 0 => parcurgem pana la n - 1
+//0  1 2 3 4 5 0    prima linie 1 => 6, cand ajungem la a[0][5] = 0 => (i + j) % n + 1
+//1  2 4 0 2 4 0    a 2-a linie din 2 in 2 => (i + j) * (i + 1) % n + 1
+//2  3 0 3 0 3 0       n=6;         00=>1  10=2  13=3  20=3 12=0  (i+1)(j+1)%n       
+//3  4 2 0 4 2 0          
+//4  5 4 3 2 1 0
+//5  0 0 0 0 0 0
 
+void generare11(int n)
+{
+    int a[100][100];
+    for(int i = 0; i < n - 1; i++)
+    {
+        for(int j = 0; j < n - 1; j++)
+        {
+            a[i][j] = (i + 1) * (j + 1) % n;
+        }
+    }
+    afisare(a, n, n);
+}
+//   0 1 2 3 4 5
+
+//0  1 1 1 1 1 1    00 => 1  10 => 1
+//1  1 2 2 2 2 1
+//2  1 2 3 3 2 1
+//3  1 2 3 3 2 1
+//4  1 2 2 2 2 1
+//5  1 1 1 1 1 1
+
+void generare12(int n)
+{
+    int a[100][100];
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            if(i <= j && i + j < n)
+            {
+                a[i][j] = i + 1;
+            }
+            if(i >= j && i + j >= n - 1)
+            {
+                a[i][j] = n - i;
+            }
+            if(i >= j && i + j < n)
+            {
+                a[i][j] = j + 1;
+            }
+            if(i <= j & i + j >= n - 1)
+            {
+                a[i][j] = n - j;
+            }
+            
+        }
+    }
     afisare(a, n, n);
 }
 

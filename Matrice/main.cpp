@@ -1,5 +1,5 @@
-#include "generare.h"
+#include "diagonale.h"
 
 int main() {
-	generare10(6);
+	sol_diagonale5();
 }

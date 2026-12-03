@@ -4,6 +4,18 @@
 #include <fstream>
 using namespace std;
 
+void afisare(int a[100][100], int n, int m)
+{
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            cout << a[i][j] << ' ';
+        }
+        cout << endl;
+    }
+}
+
 //Scrie o funcție care afi șează, pe un rând, sumele elementelor afl ate: deasupra diagonalei principale
 //subdiagonala principală, 
 //deasupra diagonalei secundare, sub diagonala secundară, în ordinea asta.
@@ -258,6 +270,80 @@ void sol_diagonale4()
     };
     int n2 = 3;
     zonaSumaMaxima(b, n2);
+}
+
+void  sumaNVSE(int a[100][100], int n)
+{
+    if(n <= 2)
+    {
+        cout << "DA" << endl;
+        return;
+    }
+    int sn = 0, sv = 0, se = 0, ss = 0;
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            if(i < j && i + j < n)
+            {
+                sn += a[i][j];
+            }  
+            if(i > j && i + j >= n - 1)
+            {
+                ss += a[i][j];
+            }
+            if(i > j && i + j < n)
+            {
+                sv += a[i][j];
+            }
+            if(i < j && i + j >= n - 1)
+            {
+                se += a[i][j];
+            }
+        }
+    }
+    if(sn == ss && se == sv)
+    {
+        cout << "DA";
+    }
+    else
+    {
+        cout << "NU";
+    }
+    cout << endl;
+}
+
+void sol_diagonale5()
+{
+    int a1[100][100] = {
+        {9, 2, 9},
+        {4, 5, 4},
+        {9, 2, 9}
+    };
+    int n1 = 3;
+    int a2[100][100] = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+    int n2 = 3;
+    int a3[100][100] = {
+        {1, 2},
+        {3, 4}
+    };
+    int n3 = 2;
+
+    afisare(a1, n1, n1);
+    cout << "->  ";
+    sumaNVSE(a1, n1);
+
+    afisare(a2, n2, n2);
+    cout << "->  ";
+    sumaNVSE(a2, n2);
+
+    afisare(a3, n3, n3);
+    cout << "->  ";
+    sumaNVSE(a3, n3);
 }
 
 #endif
