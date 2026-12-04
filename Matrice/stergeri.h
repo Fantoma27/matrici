@@ -245,7 +245,99 @@ void sol_stergeri3()
     {
         cout << "NU EXISTA";
     }
-    
+}
+
+// 4:
+
+bool ePalindrom(int n)
+{
+    int copie = n, invers = 0;
+    while(n > 0)
+    {
+        int uc = n % 10;
+        n = n / 10;
+        invers = invers * 10 + uc;
+    }
+    if(invers == copie)
+    {
+        return true;
+    }
+    return false;
+}
+
+int nrDeCifre(int n)
+{
+    int ct = 0;
+    while(n > 0)
+    {
+        n = n / 10;
+        ct++;
+    }
+    return ct;
+}
+
+void treiCifrePalindrom(int a[100][100], int n, int &m)
+{
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            if(nrDeCifre(a[i][j]) == 3 && ePalindrom(a[i][j]) == true)
+            {
+                stergereColoana(a, n, m, j);
+                j--;
+            }
+        }
+    }
+}
+
+void sol_stergeri4()
+{
+    int a1[100][100] = {
+        {121, 45, 78, 9},
+        {15, 232, 78, 3},
+        {15, 45, 100, 7}
+    };
+    int n1 = 3, m1 = 4;
+    int a2[100][100] = {
+        {101, 202}
+    };
+    int n2 = 1, m2 = 2;
+    int a3[100][100] = {
+        {11, 22},
+        {33, 44}
+    };
+    int n3 = 2, m3 = 2;
+
+    afisare(a1, n1, m1);
+    cout << "-->  " << endl;
+    treiCifrePalindrom(a1, n1, m1);
+    if(n1 <= 0 || m1 <= 0)
+    {
+        cout << "MATRICE VIDA";
+    }
+    afisare(a1, n1, m1);
+    cout << endl;
+
+    afisare(a2, n2, m2);
+    cout << "-->  " << endl;
+    treiCifrePalindrom(a2, n2, m2);
+    if(n2 <= 0 || m2 <= 0)
+    {
+        cout << "MATRICE VIDA";
+    }
+    afisare(a2, n2, m2);
+    cout << endl;
+
+    afisare(a3, n3, m3);
+    cout << "-->  " << endl;
+    treiCifrePalindrom(a3, n3, m3);
+    if(n3 <= 0 || m3 <= 0)
+    {
+        cout << "MATRICE VIDA";
+    }
+    afisare(a3, n3, m3);
+    cout << endl;
 }
 
 #endif
