@@ -196,4 +196,57 @@ void sol_chenare3()
     cout << grad << ' ' << sumaMaxima << ' ' << elementMaxim << endl;
 }
 
+//4: ?
+
+void spiralaCentru_Exterior(int a[100][100], int n, int m)
+{
+    for(int k = nrChenare(n, m) - 1; k >= 0; k--)
+    {
+        for(int j = k; j <= m - 1 - k; j++)
+        {
+            cout << a[k][j] << ' ';
+        }
+        for(int i = k + 1; i <= n - 1 - k; i++)
+        {
+            cout << a[i][m - 1 - k] << ' ';        
+        }
+        if(k < n - 1 - k)
+        {
+            for(int j = m - 2 - k; j >= k; j--)
+            {
+                cout << a[n - 1 - k][j] << ' ';
+            }
+        }
+        if(k < m - 1 - k)
+        {
+            for(int i = n - 2 - k; i > k; i--)
+            {
+                cout << a[i][k] << ' ';
+            }
+        }
+    }
+}
+
+void sol_chenare4()
+{
+    int a1[100][100] = {
+        {1, 2, 3, 4},
+        {5, 6, 7, 8},
+        {9, 10, 11, 12}
+    };
+    int n1 = 4, m1 = 3;
+    int a2[100][100] = {
+        {1, 2, 3, 4}
+    };
+    int n2 = 4, m2 = 1;
+    int a3[100][100] = {
+        {1},
+        {2},
+        {3}
+    };
+    int n3 = 1, m3 = 3;
+    spiralaCentru_Exterior(a1, n1, m2);
+
+}
+
 #endif

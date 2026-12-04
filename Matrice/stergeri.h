@@ -156,4 +156,96 @@ void sol_stergeri2()
     stergereLiniiNeordonate(b, n2, m2);
 }
 
+// 3:
+
+bool estePrim(int n)
+{
+    if(n < 2)
+    {
+        return false;
+    }
+    if(n == 2)
+    {
+        return true;
+    }
+    if(n % 2 == 0)
+    {
+        return false;
+    }
+    for(int d = 3; d * d <= n; d += 2)
+    {
+        if(n % d == 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+int gasireAlDoileaPrim(int a[100][100], int n, int m, int &lin, int &col)
+{
+    int ct = 0;
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            if(estePrim(a[i][j]))
+            {
+                ct++;
+            }
+            if(ct == 2)
+            {
+                lin = i;
+                col = j;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void sol_stergeri3()
+{
+    int a1[100][100] = {
+        {4, 7, 9},
+        {11, 6, 8},
+        {10, 12, 13}
+    };
+    int n1 = 3, m1 = 3, lin1, col1;
+    int a2[100][100] = {
+        {4, 6},
+        {9, 7}
+    };
+    int n2 = 2, m2 = 2, lin2, col2;
+    afisare(a1, n1, m1);
+    cout << "->" << endl;
+    int k1 = gasireAlDoileaPrim(a1, n1, m1, lin1, col1);
+    if(k1 != 0)
+    {
+        stergereLinie(a1, n1, m1, lin1);
+        stergereColoana(a1, n1, m1, col1);
+        afisare(a1, n1, m1);
+        cout << endl;
+    }
+    else
+    {
+        cout << "NU EXISTA";
+    }
+    afisare(a2, n2, m2);
+    cout<< "->" << endl;
+    int k2 = gasireAlDoileaPrim(a2, n2, m2, lin2, col2);
+    if(k2 != 0)
+    {
+        stergereLinie(a2, n2, m2, lin2);
+        stergereColoana(a2, n2, m2, col2);
+        afisare(a2, n2, m2);
+        cout << endl;
+    }
+    else
+    {
+        cout << "NU EXISTA";
+    }
+    
+}
+
 #endif

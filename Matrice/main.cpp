@@ -1,5 +1,5 @@
-#include "diagonale.h"
+#include "stergeri.h"
 
 int main() {
-	sol_diagonale5();
+	sol_stergeri3();
 }
