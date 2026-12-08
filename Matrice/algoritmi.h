@@ -718,6 +718,20 @@ int nrElementeChenar(int n, int m, int k)
 //                                                                                                                          3 > 1   i = 1       1 > 1  
 
 // 7 8 9 14 13 12
+//   0  1  2  3
+//0  1  2  3  4  n = 4; m = 4; k = 1;
+//1  5  6  7  8
+//2  9 10 11 12
+//3  i1 = 1; j1 = 1; i2 = 2; j2 = 2;
+// j = 1  j <= 2  a[i1][j]  i = 1; i <= 2  a[i][j2]  i2 > i1 j = 1  j >= 1  a[i2][j]  j2 > j1  i = 1; i > 1  a[i][j1]
+//   1      da        2           
+//   2      da        3
+//   3      nu                1      da       3
+//                            2      da       7
+//                            3      nu               2 > 1    1      da        10
+//                                                    2 > 2 nu
+//                                                                                      2 > 1    1    nu
+
 
 void afisareChenar(int a[100][100], int n, int m, int k)
 {
@@ -838,7 +852,7 @@ int maximChenar(int a[100][100], int n, int m, int k)
 
 // n = 4; m = 4
 // k   k < nrChenare(4, 4)   afisareChenar(a, 4, 4, k)
-// 0   0 < 
+// 0   0 < 2                 
 
 void algoritmSpirala(int a[100][100], int n, int m)
 {

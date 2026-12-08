@@ -4,6 +4,19 @@
 #include <fstream>
 using namespace std;
 
+void afisare(int a[100][100], int n, int m)
+{
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            cout << a[i][j] << ' ';
+        }
+        cout << endl;
+    }
+    cout << endl;
+}
+
 //Se citesc n și m. Scrie o funcție care afi șează câte elemente are fi ecare chenar al unei matrici 
 //cu n linii șim coloane, de la gradul 0, câte unul pe linie. Matricea nu se citește.
 int nrChenare(int n, int m)
@@ -246,6 +259,98 @@ void sol_chenare4()
     };
     int n3 = 1, m3 = 3;
     spiralaCentru_Exterior(a1, n1, m2);
+
+}
+
+int nrchenare(int n, int m)
+{
+    int k = n;
+    if(m < k)
+    {
+        k = m;
+    }
+    return (k + 1) / 2;
+}
+
+void afisarechenare(int a[100][100], int n, int m, int k)
+{
+    int i1 = k, j1 = k, i2 = n - 1 - k, j2 = m - 1 - k;
+    for(int j = j1; j <= j2; j++)
+    {
+        cout << a[i1][j] << ' ';
+    }
+    for(int i = i1 + 1; i <= i2; i++)
+    {
+        cout << a[i][j2] << ' ';
+    }
+    if(i2 > i1)
+    {
+        for(int j = j2 - 1; j >= j1; j--)
+        {
+            cout << a[i2][j] << ' ';
+        }
+    }
+    if(j2 > j1)
+    {
+        for(int i = i2 - 1; i >= i1; i--)
+        {
+            cout << a[i][j1] << ' ';
+        }
+    }
+}
+
+void spiralaCrescatoare(int a[100][100], int n, int m, int k, int &p)
+{
+    int i1 = k, j1 = k, i2 = n - 1 - k, j2 = m - 1 - k;
+    for(int j = j1; j <= j2; j++)
+    {
+        a[i1][j] = p;
+        p++;
+    }
+    for(int i = i1 + 1; i <= i2; i++)
+    {
+        a[i][j2] = p;
+        p++;
+    }
+    if(i2 > i1)
+    {
+        for(int j = j2 - 1; j >= j1; j--)
+        {
+            a[i2][j] = p;
+            p++;
+        }
+    }
+    if(j2 > j1)
+    {
+        for(int i = i2 - 1; i >= i1 + 1; i--)
+        {
+            a[i][j1] = p;
+            p++;
+        }
+    }
+}
+
+void spirala(int a[100][100], int n, int m)
+{
+    int p = 1;
+    for(int k = 0; k < nrchenare(n, m); k++)
+    {
+        spiralaCrescatoare(a, n, m, k, p);
+    }
+    afisare(a, n, m);
+    
+
+}
+
+void sol_chenare5()
+{
+    int a1[100][100], a2[100][100], a3[100][100];
+    int n1 = 3, m1 = 4;
+    int n2 = 4, m2 = 1;
+    int n3 = 1, m3 = 3;
+    cout << "n = 3, m = 4" << endl;
+    spirala(a1, n1, m1);
+
 
 }
 
