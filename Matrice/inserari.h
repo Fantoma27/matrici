@@ -274,6 +274,89 @@ void sol_inserari4()
     sumaCol(a2, n2, m2);
 }
 
+//5:
 
+int nrDeDivP(int n)
+{
+    int ct = 0;
+    for(int d = 2; d < n; d++)
+    {
+        if(n % d == 0)
+        {
+            ct++;
+        }
+    }
+    return ct;
+}
+
+int ultimaLinieDesc(int a[100][100], int n, int m)
+{
+    int ok = 0;
+    for(int i = n - 1; i >= 0; i--)
+    {
+        ok = 0;
+        for(int j = 0; j < m - 1; j++)
+        {
+            if(a[i][j] < a[i][j + 1])
+            {
+                ok = 1;
+            }
+        }
+        if(ok == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void inserareDiv(int a[100][100], int &n, int m)
+{
+    int i = ultimaLinieDesc(a, n, m);
+    if(i == -1)
+    {
+        cout << "NU EXISTA";
+        return;
+    }
+    inserareL(a, n, m, i);
+    for(int j = 0; j < m; j++)
+    {
+        a[i + 1][j] = nrDeDivP(a[i][j]);
+    }
+    afisare(a, n, m);
+
+}
+
+void sol_inserari5()
+{
+    int a1[100][100] = {
+        {30, 20, 10},
+        {5, 12, 40},
+        {60, 18, 6},
+        {12, 12, 15}
+    };
+    int n1 = 4, m1 = 3;
+    int a2[100][100] = {
+        {1, 2},
+        {3, 4}
+    };
+    int n2 = 2, m2 = 2;
+    int a3[100][100] = {
+        {3, 1},
+        {9, 4}
+    };
+    int n3 = 2, m3 = 2;
+    afisare(a1, n1, m1);
+    cout << "-->" << endl;
+    inserareDiv(a1, n1, m1);
+    cout << endl;
+    afisare(a2, n2, m2);
+    cout << "-->" << endl;
+    inserareDiv(a2, n2, m2);
+    cout << endl;
+    afisare(a3, n3, m3);
+    cout << "-->" << endl;
+    inserareDiv(a3, n3, m3);
+}
 
 #endif

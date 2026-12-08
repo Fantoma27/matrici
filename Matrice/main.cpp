@@ -1,5 +1,5 @@
 #include "inserari.h"
 
 int main() {
-	sol_inserari4();
+	sol_inserari5();
 }
