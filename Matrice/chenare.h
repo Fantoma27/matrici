@@ -338,8 +338,6 @@ void spirala(int a[100][100], int n, int m)
         spiralaCrescatoare(a, n, m, k, p);
     }
     afisare(a, n, m);
-    
-
 }
 
 void sol_chenare5()
@@ -350,8 +348,6 @@ void sol_chenare5()
     int n3 = 1, m3 = 3;
     cout << "n = 3, m = 4" << endl;
     spirala(a1, n1, m1);
-
-
 }
 
 #endif

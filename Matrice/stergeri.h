@@ -340,4 +340,66 @@ void sol_stergeri4()
     cout << endl;
 }
 
+//5:
+
+int elementFrecvent(int a[100][100], int n, int m)
+{
+    int f[10] = {0};
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            f[a[i][j]]++;
+        }
+    }
+    int fMaxx = -1;
+    int elem;
+    for(int i = 0; i <= 9; i++)
+    {
+        if(f[i] > fMaxx)
+        {
+            fMaxx = f[i];
+            elem = i;
+        }
+    }
+    return elem;
+}
+
+void stergereLC(int a[100][100], int n, int m)
+{
+    int elem = elementFrecvent(a, n, m);
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            if(a[i][j] == elem)
+            {
+                stergereColoana(a, n, m, j);
+                stergereLinie(a, n, m, i);
+            }
+        }
+    }
+    afisare(a, n, m);
+}
+
+void sol_stergeri5()
+{
+    int a1[100][100] = {
+        {3, 7, 3},
+        {5, 7, 3}
+    };
+    int n1 = 2, m1 = 3;
+    int a2[100][100] = {
+        {1, 2},
+        {2, 1}
+    };
+    int n2 = 2, m2 = 2;
+    afisare(a1, n1, m1);
+    cout << "-->" << endl;
+    stergereLC(a1, n1, m1);
+    afisare(a2, n2, m2);
+    cout << "-->" << endl;
+    stergereLC(a2, n2, m2);
+}
+
 #endif
