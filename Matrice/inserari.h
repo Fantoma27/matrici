@@ -6,6 +6,30 @@
 
 using namespace std;
 
+void inserareL(int a[100][100], int &n, int m, int linie)
+{
+    for(int i = n - 1; i >= linie; i--)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            a[i + 1][j] = a[i][j];
+        }
+    }
+    n++;
+}
+
+void inserareC(int a[100][100], int n, int &m, int coloana)
+{
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = m - 1; j >= coloana; j--)
+        {
+            a[i][j + 1] = a[i][j];
+        }
+    }
+    m++;
+}
+
 void inserareLinie(int a[100][100], int& n, int m, int lin)
 {
     for (int i = n - 1; i >= lin; i--)
@@ -129,5 +153,127 @@ void sol_inserari2()
     int n3 = 2, m3 = 2;
     dubluLinieGrea(c, n3, m3);
 }
+
+//3:
+
+bool verificareParitateLinie(int a[100][100], int n, int m)
+{
+    for(int j = 0; j < m; j++)
+    {
+        if(a[n][j] % 2 != 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void inserareLinii(int a[100][100], int &n, int m)
+{
+    int f[100] = {0};
+    for(int i = 0; i < n; i++)
+    {
+        if(verificareParitateLinie(a, i, m))
+        {
+            f[i]++;
+        }
+    }
+    for(int i = n - 1; i >= 0; i--)
+        {
+            if(f[i] == 1)
+            {
+                inserareL(a, n, m, i);
+                for(int j = 0; j < m; j++)
+                {
+                    a[i + 1][j] = a[i][j] / 2;
+                }
+            }
+        }
+    afisare(a, n, m);
+}
+
+void sol_inserari3()
+{
+    int a1[100][100] = {
+        {12, 48, 60},
+        {15, 22, 31},
+        {84, 26, 70}
+    };
+    int n1 = 3, m1 = 3;
+    int a2[100][100] = {
+        {2, 4},
+        {4, 8}
+    };
+    int n2 = 2, m2 = 2;
+    afisare(a1, n1, m1);
+    cout << "-->" << endl; 
+    inserareLinii(a1, n1, m1);
+    cout << endl;
+    afisare(a2, n2, m2);
+    cout << "-->" << endl;
+    inserareLinii(a2, n2, m2);
+}
+
+//4:
+
+int oglindit(int n)
+{
+    int ogl = 0, p = 1;
+    while(n > 0)
+    {
+        ogl = ogl * 10 + (n % 10);
+        p = p * 10;
+        n = n / 10;
+    }
+    return ogl;
+}
+
+void sumaCol(int a[100][100], int n, int &m)
+{
+    int sMin = 100000000, col;
+    for(int j = 0; j < m; j++)
+    {
+        int s = 0;
+        for(int i = 0; i < n; i++)
+        {
+            s += a[i][j];
+        }
+        if(s < sMin)
+        {
+            sMin = s;
+            col = j;
+        }
+    }
+    inserareC(a, n, m, col);
+    for(int i = 0; i < n; i++)
+    {
+        a[i][col] = oglindit(a[i][col + 1]);
+    }
+    afisare(a, n, m);
+}
+
+void sol_inserari4()
+{
+    int a1[100][100] = {
+        {12, 45, 70},
+        {31, 22, 13},
+        {24, 10, 56}
+    };
+    int n1 = 3, m1 = 3;
+    int a2[100][100] = {
+        {10, 4},
+        {2, 8}
+    };
+    int n2 = 2, m2 = 2;
+    afisare(a1, n1, m1);
+    cout << "-->" << endl;
+    sumaCol(a1, n1, m1);
+    cout << endl;
+    afisare(a2, n2, m2);
+    cout << "-->" << endl;
+    sumaCol(a2, n2, m2);
+}
+
+
 
 #endif

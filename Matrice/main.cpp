@@ -1,5 +1,5 @@
-#include "stergeri.h"
+#include "inserari.h"
 
 int main() {
-	sol_stergeri5();
+	sol_inserari4();
 }
