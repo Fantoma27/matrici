@@ -115,4 +115,73 @@ void sol_interschimbari2()
 
 //3:
 
+void minMaxLinie(int a[100][100], int n, int m, int &l, int &k)
+{
+    int minn = 10000, maxx = -1;
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < m; j++)
+        {
+            if(a[i][j] > maxx)
+            {
+                maxx = a[i][j];
+                l = i;
+            }
+            if(a[i][j] < minn)
+            {
+                minn = a[i][j];
+                k = i;
+            }
+        }
+    }
+}
+
+void interschimbareMinMax(int a[100][100], int n, int m)
+{
+    int l, k;
+    minMaxLinie(a, n, m, l, k);
+    if(l != k)
+    {
+        interschimbareLinii(a, n, l, k);
+        afisare(a, n, m);
+    }
+    else
+    {
+        cout << "Nu putem interschimba!";
+    }
+}
+
+void sol_interschimbari3()
+{
+    int a1[100][100] = {
+        {4, 9, 2},
+        {7, 1, 5},
+        {8, 3, 6}
+    };
+    int n1 = 3, m1 = 3;
+    int a2[100][100] = {
+        {5, 2, 8},
+        {2, 9, 7},
+        {3, 4, 6}
+    };
+    int n2 = 3, m2 = 3;
+    int a3[100][100] = {
+        {1, 9},
+        {3, 4}
+    };
+    int n3 = 2, m3 = 2;
+    afisare(a1, n1, m1);
+    cout << "-->" << endl;
+    interschimbareMinMax(a1, n1, m1);
+    cout << endl;
+    afisare(a2, n2, m2);
+    cout << "-->" << endl;
+    interschimbareMinMax(a2, n2, m2);
+    cout << endl;
+    afisare(a3, n3, m3);
+    cout << "-->" << endl;
+    interschimbareMinMax(a3, n3, m3);
+
+}
+
 #endif
