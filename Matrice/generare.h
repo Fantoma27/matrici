@@ -430,6 +430,4 @@ void generare15(int n)
     afisare(a, n, n);
 }
 
-
-
 #endif
