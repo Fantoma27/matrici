@@ -211,6 +211,8 @@ void sol_chenare3()
 
 //4: ?
 
+// METODA 1
+
 void spiralaCentru_Exterior(int a[100][100], int n, int m)
 {
     for(int k = nrChenare(n, m) - 1; k >= 0; k--)
@@ -240,6 +242,34 @@ void spiralaCentru_Exterior(int a[100][100], int n, int m)
     }
     //cout << endl << nrChenare(n, m);
 }
+
+// METODA 2:
+
+// void afisareUnChenar(int a[100][100], int n, int m, int k)
+// {
+//     for(int j = k; j <= m - k + 1; j++)
+//     {
+//         cout << a[k][j] << ' ';
+//     }
+//     for(int i = k + 1; i < n - k + 1; i++)
+//     {
+//         cout << a[i][m - k + 1] << ' ';
+//     }
+//     if(k < n - k + 1)
+//     {
+//         for(int j = m - k + 1; j >= k; j--)
+//         {
+//             cout << a[n - k + 1][k] << ' ';
+//         }
+//     }
+//     if(k < m - k + 1)
+//     {
+//         for(int i = n - k; i >= k + 1; i--)
+//         {
+//             cout << a[i][k] << ' ';
+//         }
+//     }
+// }
 
 void sol_chenare4()
 {
@@ -271,7 +301,6 @@ void sol_chenare4()
     cout << "->>" << endl;
     spiralaCentru_Exterior(a3, n3, m3);
     cout << endl;
-
 }
 
 int nrchenare(int n, int m)
