@@ -181,7 +181,81 @@ void sol_interschimbari3()
     afisare(a3, n3, m3);
     cout << "-->" << endl;
     interschimbareMinMax(a3, n3, m3);
+}
 
+//4:
+
+bool verifOrdCrescatoare(int a[100][100], int m, int i)
+{
+    for(int j = 0; j < m - 1; j++)
+    {
+        if(a[i][j] > a[i][j + 1])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool verifOrdDescrescatoare(int a[100][100], int m, int i)
+{
+    for(int j = 0; j < m - 1; j++)
+    {
+        if(a[i][j] < a[i][j + 1])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void ordLinieCresc(int a[100][100], int m, int i)
+{
+    bool sortat;
+    do
+    {
+        sortat = true;
+        for(int j = 0; j < m - 1; j++)
+        {
+            if(a[i][j] > a[i][j + 1])
+            {
+                int aux = a[i][j];
+                a[i][j] = a[i][j + 1];
+                a[i][j + 1] = aux;
+                sortat = false;
+            }
+        }
+    }
+    while(sortat == false);
+}
+
+void sortareCrescLinii(int a[100][100], int n, int m)
+{
+    for(int i = 0; i < n; i++)
+    {
+        if(!verifOrdCrescatoare(a, m, i) && !verifOrdDescrescatoare(a, m, i))
+        {
+
+        }
+    }
+}
+
+void sol_interschimbari4()
+{
+    int a1[100][100] = {
+        {3, 1, 2},
+        {1, 2, 3},
+        {9, 5, 1},
+        {4, 7, 5}
+    };
+    int n1 = 4, m1 = 3;
+    int a2[100][100] = {
+        {2, 1, 3},
+        {7, 7, 7}
+    };
+    int n2 = 2, m2 = 3;
+    cout << verifOrdCrescatoare(a1, m1, 1);
+    
 }
 
 #endif

@@ -328,5 +328,85 @@ void generare12(int n)
     }
     afisare(a, n, n);
 }
+//   0  1  2  3  4  5  
+
+//0  1  2  3  4  5  6   liniile pare ca la generare 2 : a[i][j] = i * n + j + 1
+//1  12 11 10 9  8  7   liniile impare: a[i][j] = i * n + 
+//2  13 14 15 16 17 18  a13 = 9; i * n = 6 => 3 = 6 - 3 (n - j)
+//3  24 23 22 21 20 19
+//4  25 26 27 28 29 30
+//5  36 35 34 33 32 31
+
+void generare13(int n)
+{
+    int a[100][100];
+    for(int i = 0; i < n; i++)
+    {
+        if(i % 2 == 0)
+        {
+            for(int j = 0; j < n; j++)
+            {
+                a[i][j] = i * n + j + 1;
+            }
+        }
+        else
+        {
+            for(int j = n - 1; j >= 0; j--)
+            {
+                a[i][j] = i * n + (n - j);
+            }
+        }
+    }
+    afisare(a, n, n);
+}
+//   0 1 2 3 4 5
+
+//0  0 1 1 1 1 0
+//1  4 0 1 1 0 2
+//2  4 4 0 0 2 2
+//3  4 4 0 0 2 2
+//4  4 0 3 3 0 2
+//5  0 3 3 3 3 0
+
+void generare14(int n)
+{
+    int a[100][100];
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            if(i == j || i + j == n - 1)
+            {
+                a[i][j] = 0;
+            }
+            if(j >= i + 1 && j < n - 1 - i)
+            {
+                a[i][j] = 1;
+            }
+            if(i >= n - j && i < j)
+            {
+                a[i][j] = 2;
+            }
+            if(j >= n - i && j < i)
+            {
+                a[i][j] = 3;
+            }
+            if(i >= j + 1 && i < n - 1 - j)
+            {
+                a[i][j] = 4;
+            }
+        }
+    }
+    afisare(a, n, n);
+}
+
+//  1 2 3 4 5  6
+// 20 0 0 0 0  7
+// 19 0 0 0 0  8
+// 18 0 0 0 0  9
+// 17 0 0 0 0  10
+// 16 15 14 13 12
+
+
 
 #endif

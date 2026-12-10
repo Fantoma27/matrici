@@ -307,7 +307,6 @@ int sumaNord(int a[100][100], int n)
             s += a[i][j];
         }
     }
-
     return s;
 }
 

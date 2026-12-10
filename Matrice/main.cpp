@@ -1,5 +1,5 @@
-#include "interschimbari.h"
+#include "generare.h"
 
 int main() {
-	sol_interschimbari3();
+	generare14(6);
 }
