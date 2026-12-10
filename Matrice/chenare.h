@@ -252,14 +252,25 @@ void sol_chenare4()
     int a2[100][100] = {
         {1, 2, 3, 4}
     };
-    int n2 = 4, m2 = 1;
+    int n2 = 1, m2 = 4;
     int a3[100][100] = {
         {1},
         {2},
         {3}
     };
-    int n3 = 1, m3 = 3;
+    int n3 = 3, m3 = 1;
+    afisare(a1, n1, m1);
+    cout << "->>" << endl;
     spiralaCentru_Exterior(a1, n1, m1);
+    cout << endl;
+    afisare(a2, n2, m2);
+    cout << "->>" << endl;
+    spiralaCentru_Exterior(a2, n2, m2);
+    cout << endl;
+    afisare(a3, n3, m3);
+    cout << "->>" << endl;
+    spiralaCentru_Exterior(a3, n3, m3);
+    cout << endl;
 
 }
 
