@@ -238,6 +238,7 @@ void spiralaCentru_Exterior(int a[100][100], int n, int m)
             }
         }
     }
+    //cout << endl << nrChenare(n, m);
 }
 
 void sol_chenare4()
@@ -258,7 +259,7 @@ void sol_chenare4()
         {3}
     };
     int n3 = 1, m3 = 3;
-    spiralaCentru_Exterior(a1, n1, m2);
+    spiralaCentru_Exterior(a1, n1, m1);
 
 }
 

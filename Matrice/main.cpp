@@ -1,5 +1,5 @@
-#include "generare.h"
+#include "chenare.h"
 
 int main() {
-	generare14(6);
+	sol_chenare4();
 }
